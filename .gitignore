@@ -1,0 +1,26 @@
+# Unreal Engine generated
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+
+# IDE files
+*.sln
+*.VC.db
+*.VC.opendb
+*.suo
+*.user
+*.opensdf
+*.sdf
+
+# Logs / temp
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# JetBrains / VSCode
+.idea/
+.vscode/
