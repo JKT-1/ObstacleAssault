@@ -4,16 +4,16 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "MovingPlatForm.generated.h"
+#include "MovingPlatform.generated.h"
 
 UCLASS()
-class OBSTACLEASSAULT_API AMovingPlatForm : public AActor
+class OBSTACLEASSAULT_API AMovingPlatform : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
 	// Sets default values for this actor's properties
-	AMovingPlatForm();
+	AMovingPlatform();
 
 protected:
 	// Called when the game starts or when spawned
@@ -23,9 +23,17 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	void MovePlatForm(float DeltaTime);
-	void RotatePlatForm(float DeltaTime);
+	void MovePlatform(float DeltaTime);
+	void RotatePlatform(float DeltaTime);
 
 	UPROPERTY(EditAnywhere)
-	FVector platFormVector = FVector(0.0f, 0.0f, 0.0f);
+	FVector platformVector = FVector(0.0f, 0.0f, 0.0f);
+
+	UPROPERTY(EditAnywhere)
+	float moveDistance = 100.0f;
+
+	UPROPERTY(VisibleAnywhere)
+	float distanceMoved = 0.0f;	
+
+	FVector startLocation;
 };

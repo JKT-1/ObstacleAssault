@@ -4,7 +4,7 @@
 #include "MovingPlatForm.h"
 
 // Sets default values
-AMovingPlatForm::AMovingPlatForm()
+AMovingPlatform::AMovingPlatform()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -18,35 +18,49 @@ void MyTestFunction(float number)
 }
 
 // Called when the game starts or when spawned
-void AMovingPlatForm::BeginPlay()
+void AMovingPlatform::BeginPlay()
 {
 	Super::BeginPlay();
 
 	MyTestFunction(1.0f);
 
+	startLocation = GetActorLocation();
+
 }
 
 // Called every frame
-void AMovingPlatForm::Tick(float DeltaTime)
+void AMovingPlatform::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	MovePlatForm(DeltaTime);
-	RotatePlatForm(DeltaTime);
+	MovePlatform(DeltaTime);
+	RotatePlatform(DeltaTime);
 }
 
 //オブジェクトを移動させる関数
-void AMovingPlatForm::MovePlatForm(float DeltaTime) {
+void AMovingPlatform::MovePlatform(float DeltaTime) {
 
 	FVector currentLocation = GetActorLocation();
 
-	currentLocation += (platFormVector * DeltaTime);
+	currentLocation += (platformVector * DeltaTime);
 
 	SetActorLocation(currentLocation);
 
+	distanceMoved = FVector::Dist(startLocation, currentLocation);
+
+	if (distanceMoved >= moveDistance) {
+		float overShoot = moveDistance - distanceMoved;
+		FString platformName = GetName();
+		UE_LOG(LogTemp, Display, TEXT("%s overshoot by %f"),*platformName,overShoot);
+
+
+		platformVector = -platformVector;
+		startLocation = currentLocation;
+	}
+
 }
 
-void AMovingPlatForm::RotatePlatForm(float DeltaTime)
+void AMovingPlatform::RotatePlatform(float DeltaTime)
 {
 	//プラットフォームを回転させる
 }
